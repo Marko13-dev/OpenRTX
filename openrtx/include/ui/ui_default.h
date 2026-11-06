@@ -16,6 +16,9 @@
 #include "hwconfig.h"
 #include "core/ui.h"
 #include "core/messages.h"
+#ifdef CONFIG_BROADCAST_FM
+#include "core/bcastfm_tuner.h"
+#endif
 
 // Maximum menu entry length
 #define MAX_ENTRY_LEN 21
@@ -57,6 +60,9 @@ enum uiScreen
     MESSAGES_LIST,
     MESSAGES_DETAIL,
     MESSAGES_COMPOSE,
+#ifdef CONFIG_BROADCAST_FM
+    BROADCAST_FM,
+#endif
 };
 
 enum SetRxTx
@@ -77,6 +83,9 @@ enum menuItems
 #endif
 #ifdef CONFIG_MESSAGES
     M_MESSAGES,
+#endif
+#ifdef CONFIG_BROADCAST_FM
+    M_BROADCAST_FM,
 #endif
     M_SETTINGS,
     M_INFO,
@@ -267,6 +276,10 @@ typedef struct ui_state_t
     bool compose_editing;
     bool compose_body_editing;
     bool compose_is_reply;
+#ifdef CONFIG_BROADCAST_FM
+    // Broadcast FM receiver tuning state, kept while away from the screen
+    bcastfmTuner_t bcastfm;
+#endif
 }
 ui_state_t;
 

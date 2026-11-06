@@ -37,7 +37,7 @@ static struct i2cBitbangState c62_bk1080_i2cState;
 static const struct i2cBitbangCfg c62_bk1080_i2cCfg = {
     .sck = { &GpioA, 5 },
     .sda = { &GpioA, 6 },
-    .clkPeriod = 10,
+    .clkPeriod = 1,
     .state = &c62_bk1080_i2cState,
 };
 

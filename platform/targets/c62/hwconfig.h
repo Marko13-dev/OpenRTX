@@ -46,6 +46,9 @@ extern "C" {
 /* Software gain of the M17 microphone input, set for C62_ADC_MIC_GAIN_A/D */
 #define CONFIG_MIC_GAIN 13
 
+/* BK1080 broadcast FM receiver */
+#define CONFIG_BROADCAST_FM
+
 /*
  * CSK6 codec gains in dB, analog (_A) and digital (_D). The TX DAC sets the
  * level into the BK4819 mic input for both FM and M17; never above 0 dB.

@@ -8,6 +8,7 @@
 #define AUDIO_C62_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -19,6 +20,14 @@ extern "C" {
  * @param freq: tone frequency in Hz, 0 to stop the beep.
  */
 void audioC62_beep(uint16_t freq);
+
+/**
+ * Keep the speaker amplifier on for the broadcast FM receiver, whose audio
+ * reaches the amplifier directly rather than through the codec.
+ *
+ * @param enable: true while the FM receiver is playing.
+ */
+void audio_c62_setBroadcastFm(bool enable);
 
 #ifdef __cplusplus
 }

@@ -33,6 +33,8 @@ static void beepEnded(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(beepEnd, beepEnded);
 /* Active routes, by source and sink */
 static bool paths[SOURCE_MCU + 1][SINK_MCU + 1];
+static bool broadcastFm; /* Broadcast FM receiver playing on the speaker */
+
 
 /*
  * Both device tables use one driver: the config selects capture or playback,
@@ -79,9 +81,18 @@ static void updateSpeaker(void)
     bool speaker = beeping;
     for (size_t i = 0; i < ARRAY_SIZE(paths); i++)
         speaker |= paths[i][SINK_SPK];
+
+    speaker |= broadcastFm;
+
 #ifndef C62_ENABLE_SWD
     gpio_pin_set_dt(&speaker_enable, speaker);
 #endif
+}
+
+void audio_c62_setBroadcastFm(bool enable)
+{
+    broadcastFm = enable;
+    updateSpeaker();
 }
 
 void audio_init(void)
