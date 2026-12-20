@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright 2020-2026 OpenRTX Contributors
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_connect"
+        android:title="@string/menu_connect" />
+    <item
+        android:id="@+id/menu_firmware"
+        android:title="@string/menu_firmware" />
+    <item
+        android:id="@+id/menu_power_off"
+        android:title="@string/menu_power_off" />
+</menu>

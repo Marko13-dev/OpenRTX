@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright 2020-2026 OpenRTX Contributors
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <style name="Theme.OpenRTX" parent="Theme.AppCompat.DayNight.DarkActionBar" />
+</resources>

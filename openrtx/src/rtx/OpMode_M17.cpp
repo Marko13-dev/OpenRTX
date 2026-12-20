@@ -112,6 +112,12 @@ void OpMode_M17::update(rtxStatus_t *const status, const bool newCfg)
 #elif defined(PLATFORM_DM1701)
     invertTxPhase = true;
     invertRxPhase = true;
+#elif defined(PLATFORM_ANDROID)
+    // kv4p HT: the SA818 discriminator output reaches the ADC inverted; the
+    // TX path, as the kv4p firmware drives sa8x8-fw, does not (both found on
+    // air).
+    invertTxPhase = false;
+    invertRxPhase = true;
 #endif
 
     // Main FSM logic

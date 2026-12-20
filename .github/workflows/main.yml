@@ -102,6 +102,29 @@ jobs:
           path: |
             app/build/openrtx_*.uf2
           if-no-files-found: error
+  build-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - name: Build Android app
+        run: gradle -p platform/targets/android assembleDebug testDebugUnitTest
+      - name: Upload Android app
+        uses: actions/upload-artifact@v4
+        with:
+          name: openrtx-android
+          path: platform/targets/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 120

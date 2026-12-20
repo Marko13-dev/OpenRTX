@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright 2020-2026 OpenRTX Contributors
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="app_name">OpenRTX</string>
+    <string name="firmware_title">kv4p HT firmware</string>
+    <string name="menu_connect">Connect radio</string>
+    <string name="menu_firmware">Update radio firmware</string>
+    <string name="menu_power_off">Power off</string>
+    <string name="ptt">PTT</string>
+    <string name="status_disconnected">Radio not connected</string>
+    <string name="status_connecting">Connecting to %1$s…</string>
+    <string name="status_connected">kv4p HT firmware %1$d, OpenRTX revision %2$d, %3$s</string>
+    <string name="status_needs_firmware">Radio firmware %1$s does not match this app: update it</string>
+    <string name="no_radio_found_devices">No kv4p HT found on USB. Attached devices: %1$s</string>
+    <string name="usb_permission_denied">USB permission denied</string>
+    <string name="mic_permission_needed">Microphone access is needed to transmit</string>
+    <string name="notification_channel">Radio</string>
+    <string name="notification_text">OpenRTX is running</string>
+    <string name="firmware_bundled">Bundled firmware: %1$d, OpenRTX revision %2$d</string>
+    <string name="firmware_missing">This build has no bundled firmware. Build kv4p_firmware with PlatformIO and rebuild the app.</string>
+    <string name="firmware_flash">Flash firmware</string>
+    <string name="firmware_connecting">Entering bootloader…</string>
+    <string name="firmware_progress">Flashing: %1$d%%</string>
+    <string name="firmware_done">Firmware updated</string>
+    <string name="firmware_failed">Flashing failed</string>
+    <string name="firmware_warning">Keep the radio connected until flashing completes.</string>
+</resources>
